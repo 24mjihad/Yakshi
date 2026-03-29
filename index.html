@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yakshi - Image Locking by Public Key</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+
+
+      <section class="tool-ribbon">
+        <button id="generateKeysBtn" class="ribbon-btn">Generate Key Pair</button>
+        <button id="clearBtn" class="ribbon-btn">Clear</button>
+        <button id="downloadPackageBtn" class="ribbon-btn" disabled>Download .yakshi</button>
+      </section>
+
+      <main class="content-grid">
+        <section class="panel left-panel">
+          <h1>Welcome to Yakshi</h1>
+          <p>
+            Yakshi is a browser app for strong image distortion using a public key and restoration using the matching private key.
+            Distortion combines pixel permutation and channel mutation driven by key characters plus a locked random seed.
+          </p>
+
+          <div class="key-block">
+            <label for="publicKeyInput">Public Key (PEM)</label>
+            <textarea id="publicKeyInput" spellcheck="false" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
+          </div>
+
+          <div class="key-block">
+            <label for="privateKeyInput">Private Key (PEM)</label>
+            <textarea id="privateKeyInput" spellcheck="false" placeholder="-----BEGIN PRIVATE KEY-----"></textarea>
+          </div>
+
+          <div class="file-row">
+            <div class="file-col">
+              <label for="imageFileInput">Image to Lock</label>
+              <input id="imageFileInput" type="file" accept="image/*" />
+            </div>
+            <div class="file-col">
+              <label for="packageFileInput">.yakshi Package</label>
+              <input id="packageFileInput" type="file" accept=".yakshi,.json,application/json" />
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="lockImageBtn" class="main-action">Distort with Public Key</button>
+            <button id="unlockImageBtn" class="main-action alt">Restore with Private Key</button>
+          </div>
+
+          <div id="statusBox" class="status-box">Idle</div>
+        </section>
+
+        <section class="panel right-panel">
+          <div class="preview-head">
+            <h2>Preview</h2>
+            <p>Original, distorted, and restored outputs.</p>
+          </div>
+
+          <div class="canvas-grid">
+            <div class="canvas-card">
+              <h3>Original</h3>
+              <canvas id="originalCanvas"></canvas>
+            </div>
+            <div class="canvas-card">
+              <h3>Distorted</h3>
+              <canvas id="distortedCanvas"></canvas>
+            </div>
+            <div class="canvas-card">
+              <h3>Restored</h3>
+              <canvas id="restoredCanvas"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
