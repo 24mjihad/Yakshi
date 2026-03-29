@@ -2,8 +2,9 @@
 
 Public-key image distortion in the browser.
 
-image.png
-Open `index.html` in a modern browser.
+![Yakshi UI](image.png)
+
+
 
 ## Use
 1. Generate or paste RSA keys.
